@@ -5,7 +5,7 @@
  sub("function fail(e){", "function fail(e){if(mobile68){recover68('Не удалось загрузить город. '+(e?.message||e));console.error(e);return}")
  sub('const hdr=!!renderer.extensions',`
  if(mobile68){
-   Object.assign(opts,{quality:0,temporal:false,air:false,localGlass:false,reflection:false,
+   Object.assign(opts,{quality:0,temporal:false,air:false,localGlass:!safe68,reflection:false,
      rays52:false,bounce52:false,ao:false,diffusion51:0})
    renderer.debug.onShaderError=(gl,p,v,f)=>{
      console.error('Shader',gl.getProgramInfoLog(p),gl.getShaderInfoLog(v),gl.getShaderInfoLog(f))
@@ -26,7 +26,7 @@
  if(mobile68){
    if(sky)reduce68(t,safe68?256:512)
    else if(/_(diff|nor|arm|ard)\\.jpg$|^(twigs|distant|interiors|rooms|shops)\\.webp$/.test(f))
-     reduce68(t,!safe68&&f==='twigs.webp'?1024:safe68?256:512)
+     reduce68(t,/^(rooms|interiors|shops)\\.webp$/.test(f)?(safe68?512:1024):!safe68&&f==='twigs.webp'?1024:safe68?256:512)
  }`)
  sub('t.anisotropy=8;t.wrapT','t.anisotropy=mobile68?2:8;t.wrapT')
  sub('new T.WebGLRenderTarget(2048,1024,','new T.WebGLRenderTarget(mobile68?512:2048,mobile68?256:1024,')
@@ -36,7 +36,11 @@
  for(const key of ['const texture=','const urbanLight='])sub(key+'textureCanvas(2048,2048,',key+'textureCanvas(mobile68?512:2048,mobile68?512:2048,')
  sub('let t=new T.CanvasTexture(b);t.colorSpace',`let t=new T.CanvasTexture(b)
  // All other large canvases are static except the live plaque atlas.
- if(mobile68&&!(w===2048&&h===2048))reduce68(t,safe68&&w*h>1200000||w===768&&h===192?512:1024)
+ if(mobile68&&!(w===2048&&h===2048)){
+   // Preserve one extra mip on the two-row clothing atlas.
+   if(w===2172&&h===1448)reduce68(t,safe68?543:1086)
+   else reduce68(t,safe68&&w*h>1200000||w===768&&h===192?512:1024)
+ }
  t.colorSpace`)
  sub('if(!t?.image||sources.has(t))return','if(mobile68||!t?.image||sources.has(t))return')
  sub('if(!cap){offset+=20*count+2*n;', 'if(!cap||mobile68&&lod===0){offset+=20*count+2*n;')
@@ -63,7 +67,7 @@
  // Avoid a full-float colour attachment on devices that only support FP16.
  s=s.replaceAll('target(1,1,hdr?T.FloatType:type)','target(1,1,hdr&&!mobile68?T.FloatType:type)')
  sub('w=Math.round(innerWidth*ratio);',`if(mobile68){
-   const budget=safe68?145000:[270000,410000,620000][opts.quality]
+   const budget=safe68?195000:[405000,520000,680000][opts.quality]
    ratio=min(ratio,Math.sqrt(budget/(innerWidth*innerHeight)))
  }
  w=Math.round(innerWidth*ratio);`)
@@ -72,5 +76,22 @@
  sub("if(frameNo===2){\n  $('load')",`if(frameNo===2&&!failed68){
   ready68()
   $('load')`)
- sub("progress(97,'Компиляция шейдеров')",read('start68.js'))
+ // A single nearby shop reflection, reprojected between updates. Keep it out
+ // of startup and skip it completely when the frame budget is under pressure.
+ sub('if(side<=.095||side>(elevated?85:27)',`if(mobile68&&(elevated||side>14))continue
+     if(side<=.095||side>(elevated?85:27)`)
+ sub('if(score<.031)continue',`if(mobile68)score*=1-T.MathUtils.smoothstep(len,9,15)
+     if(score<.031)continue`)
+ sub('if(opts.quality!==2||!next','if(mobile68||opts.quality!==2||!next')
+ sub('const dormant=!opts.localGlass||!opts.quality||relief>0',`const mirrors68=mobile68?1:opts.quality
+   const dormant=!opts.localGlass||!mirrors68||relief>0||(mobile68&&frameNo<4)`)
+ sub('slot.target.width>2&&(opts.quality<i+1','slot.target.width>2&&(mirrors68<i+1')
+ sub('const ratio=realtime64()?.54:', 'const ratio=mobile68?.32:realtime64()?.54:')
+ sub('!same(f,c.face)||(realtime64()?', '!same(f,c.face)||(mobile68?serial-c.last>=4:realtime64()?')
+ sub('const coverage=opts.quality===2&&!realtime64()?4:0','const coverage=!mobile68&&opts.quality===2&&!realtime64()?4:0')
+ sub('const red=0xa4231e,cream=',"if(mobile68)streetMirror.reflectors.set(glass,'autoGlass')\n const red=0xa4231e,cream=")
+ sub('const kind=reflectors.get(material)\n  if(!kind)return',`const kind=reflectors.get(material)
+  if(!kind)return
+  if(mobile68&&kind==='autoGlass')return glass68(shader,kind)`)
+ sub("progress(97,'Компиляция шейдеров')",read('detail68.js')+'\n'+read('start68.js'))
 }

@@ -4,7 +4,11 @@ if(mobile68){
  signs68.length=0
  // Rectangles in the portrait and product atlases are specified in source
  // pixels. All crops/UVs have been built by this point.
- for(const t of Object.values(tex))if(!t.isDataTexture)reduce68(t,safe68?512:1024)
+ for(const t of Object.values(tex)){
+   if(t.isDataTexture)continue
+   const portrait=t===tex.portraits||t===tex.profiles
+   reduce68(t,portrait?(safe68?768:1536):safe68?512:1024)
+ }
  if(safe68){
    renderer.shadowMap.enabled=false
    const simplified=new Set()
@@ -15,6 +19,7 @@ if(mobile68){
        if(simplified.has(m))continue
        simplified.add(m)
        const key=m.customProgramCacheKey()
+       if(key==='pedestrian57')continue
        if(key==='zebra-wet'||key==='lane-wet'){
          m.map=null;m.color.setScalar(.37)
        }else if(m===asphalt)m.color.multiplyScalar(.56)
@@ -22,7 +27,14 @@ if(mobile68){
        m.customProgramCacheKey=T.Material.prototype.customProgramCacheKey
        m.normalMap=m.roughnessMap=m.aoMap=null
        m.metalness=Math.min(.18,m.metalness)
-       if(o.geometry.hasAttribute('vehicleRGB')){
+       const kind=streetMirror.reflectors.get(m)
+       if(key==='tailoring33'){
+         m.customProgramCacheKey=()=>'mobile-portrait'
+         m.onBeforeCompile=portrait68
+       }else if(kind&&kind!=='body'){
+         m.customProgramCacheKey=()=>'mobile-glass-'+kind
+         m.onBeforeCompile=shader=>glass68(shader,kind)
+       }else if(o.geometry.hasAttribute('vehicleRGB')){
          m.clearcoat=0
          m.customProgramCacheKey=()=>'mobile-paint'
          m.onBeforeCompile=shader=>{
