@@ -1,0 +1,22 @@
+# Compiled game and local exports
+/src/rev/dist/
+/src/vehicles/transport.bin
+/src/vehicles/transport.json
+/src/rev/Razliv-12.svg
+/src/qa/shots/
+/outputs/
+/dist/
+/node_modules/
+*.zip
+*.tar.gz
+*.log
+
+# Machine-specific configuration
+.env
+.env.*
+.openai/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
