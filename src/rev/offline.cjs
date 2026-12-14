@@ -27,7 +27,7 @@ for(const pair of embedded){
  if(file==='main.js'){
  src=src.replaceAll("fetch('","fetch(localFile('").replace(/fetch\(localFile\('([^']+)'\)/g,(_,f)=>"fetch(localFile('"+f+"'))").replace('loadAsync(f)','loadAsync(localFile(f))')
  src=src.replace("loadAsync('Razliv-12.svg')","loadAsync(localFile('Razliv-12.svg'))")
-   .replace('loader.loadAsync(f)','loader.loadAsync(localFile(f))')
+   .replaceAll('loadAsync(f)','loadAsync(localFile(f))')
  src='const localFile=n=>window.__rainAsset(n);\n'+src
  }
  data=src
