@@ -1,0 +1,17 @@
+{
+ sub('const outlets13=[]','const outlets13=[],outlets36=[]')
+ sub('of outlets13.entries()', 'of [...outlets13,...outlets36].entries()')
+ sub('bar(p(u,.139,.29),p(u,.139,y-.32),.027,0x585955,metal,1)',`bar(p(u,.139,.306),p(u,.139,y-.32),.027,0x585955,metal,1)
+   bar(p(u,.139,.319),p(u,.072,.244),.028,0x494c48,metal,1)
+   bar(p(u,.086,.249),p(u,-.015,.249),.031,0x444542,metal,1)
+   b(u,.25,.027,.121,.118,.039,0x3c3936,patinated,1)
+   bar(p(u,.159,height-.014),p(u,.008,height+.008),.025,0x494a46,metal,1)`)
+ sub('    bar(p(x,.079,1.929),p(x,.079,ground-.79),.014,0x555348)',`    bar(p(x,.079,1.929),p(x,.079,ground-.79),.014,0x555348)
+    bar(p(x,.079,ground-.8),p(x,-.012,ground-.756),.014,0x494843)`)
+ sub('    bar(p(U,.127,.546),p(U,.127,top),.053,0x77716a,metal)',`    bar(p(U,.127,.374),p(U,.127,top),.053,0x77716a,metal)
+    bar(p(U,.127,.392),p(U,.171,.336),.055,0x726b61,metal)
+    bar(p(U,.157,.341),p(U,.308,.272),.054,0x77716a,metal)
+    bar(p(U,.286,.282),p(U,.311,.27),.061,0x8d897c,metal,1)
+    bar(p(U,.308,.272),p(U,.313,.269),.05,0x211f1c,mat,1)
+    outlets36.push(d=>p(U,d,.17))`)
+}

@@ -1,0 +1,21 @@
+Photo sources, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+twigs.webp, distant.webp
+paramecij, vegetation base texture pack, OpenGameArt
+https://opengameart.org/content/paramecijs-vegetation-base-texture-pack
+Sprigs 10, 14, 16b, 17, 30. Clover 02, dandelion 03, dry leaf 01, maple 01.
+Arranged as cutout sub-branches, leaf clumps and understory atlas.
+Lower-detail foliage sheets baked from the original three-dimensional tree models for far scenery.
+
+cambium_diff.jpg, cambium_nor.jpg and cambium_ard.jpg
+Rob Tuytel, Bark Brown 02, Poly Haven
+https://polyhaven.com/a/bark_brown_02
+
+earth_diff.jpg and earth_nor.jpg
+Rob Tuytel, Brown Mud Leaves 01, Poly Haven
+https://polyhaven.com/a/brown_mud_leaves_01
+
+Lawn material also uses Leafy Grass from the base scene.
+https://polyhaven.com/license
+

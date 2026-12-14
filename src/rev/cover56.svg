@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1254" height="1750" viewBox="0 0 1254 1750">
+<title>Разлив № 12. Гриша-лидер. Новосибирск, декабрь 2026</title>
+<defs>
+ <path id="star" d="M0 -19 5 -6 20 -6 8 3 12 18 0 9 -12 18 -8 3 -20 -6 -5 -6Z"/>
+</defs>
+<rect width="1254" height="1750" fill="#fff"/>
+<image x="0" y="247" width="1254" height="1254" xlink:href="data:image/png;base64,LABEL56"/>
+<g font-family="Arial,sans-serif" font-weight="700" fill="#191413">
+ <path fill="#a52415" d="M0 0H1254V49H0Z"/>
+ <g fill="#fff3d1" font-size="24" letter-spacing="3">
+  <text x="38" y="33">НОВОСИБИРСК</text>
+  <text x="627" y="33" text-anchor="middle">ЖУРНАЛ О ПИВНОЙ КУЛЬТУРЕ</text>
+  <text x="1218" y="33" text-anchor="end">ДЕКАБРЬ 2026</text>
+ </g>
+ <!-- Custom condensed Cyrillic masthead -->
+ <g transform="translate(40 65) scale(1.03 1)" fill-rule="evenodd" aria-label="РАЗЛИВ">
+  <path d="M0 0H100Q148 0 148 44V70Q148 111 100 111H57V164H0ZM57 34V78H78Q92 78 92 65V47Q92 34 78 34Z"/>
+  <path d="M132 164 172 0H254L295 164H237L232 135H193L188 164ZM199 101H226L213 29Z"/>
+  <path d="M301 49V41Q301 0 353 0H407Q452 0 452 40V52Q452 76 424 80Q454 84 454 109V123Q454 164 407 164H350Q300 164 300 123V113H356V119Q356 132 369 132H383Q397 132 397 119V108Q397 97 382 97H350V64H383Q396 64 396 53V46Q396 32 382 32H370Q357 32 357 44V49Z"/>
+  <path d="M462 127Q486 127 487 101L490 0H631V164H575V37H542L540 102Q538 164 482 164H462Z"/>
+  <path d="M645 0H699V87L746 0H803V164H749V79L702 164H645Z"/>
+  <path d="M817 0H922Q969 0 969 38V52Q969 74 943 79Q972 84 972 109V123Q972 164 925 164H817ZM873 32V64H901Q914 64 914 53V44Q914 32 901 32ZM873 96V132H902Q915 132 915 121V108Q915 96 902 96Z"/>
+ </g>
+ <path d="M1061 65H1216V229H1061Z" fill="#a52415"/>
+ <g text-anchor="middle" fill="#ffefc6">
+  <text x="1138" y="103" font-size="28" letter-spacing="3">НОМЕР</text>
+  <text x="1134" y="211" font-size="123" font-weight="900" letter-spacing="-9">12</text>
+ </g>
+ <path d="M40 245H1216" stroke="#191413" stroke-width="4"/>
+ <use xlink:href="#star" transform="translate(60 291)" fill="#a52415"/>
+ <text x="40" y="345" font-size="26" letter-spacing="1">СПЕЦВЫПУСК</text>
+ <text x="40" y="378" font-size="23" letter-spacing="2" fill="#a52415">КОЛЛЕКЦИЯ</text>
+ <text x="1217" y="303" font-size="35" text-anchor="end">18+</text>
+ <text x="1217" y="350" font-size="28" text-anchor="end">189 ₽</text>
+ <path d="M42 447V1262M1213 447V1262" stroke="#a52415" stroke-width="4"/>
+ <g fill="#a52415">
+  <use xlink:href="#star" transform="translate(42 418) scale(.67)"/>
+  <use xlink:href="#star" transform="translate(1213 418) scale(.67)"/>
+  <use xlink:href="#star" transform="translate(42 1291) scale(.67)"/>
+  <use xlink:href="#star" transform="translate(1213 1291) scale(.67)"/>
+ </g>
+ <path fill="#a52415" d="M0 1512H1254V1750H0Z"/>
+ <path fill="#1b1713" d="M0 1512H1254V1522H0Z"/>
+ <text x="41" y="1570" fill="#ffdb99" font-size="29" letter-spacing="5">ИСТОРИЯ ОДНОЙ ЭТИКЕТКИ</text>
+ <text x="36" y="1654" fill="#fff5dc" font-size="83" font-weight="900" letter-spacing="-3" textLength="915" lengthAdjust="spacingAndGlyphs">КТО ТАКОЙ ГРИША?</text>
+ <path fill="#fff" d="M987 1539H1216V1666H987Z"/>
+ <path fill="#111" transform="translate(1007 1550)" d="BARS56"/>
+ <text x="1100" y="1656" font-size="17" text-anchor="middle" letter-spacing="2">9 772026 120543</text>
+ <path stroke="#e4b881" stroke-width="3" d="M40 1683H1216"/>
+ <text x="40" y="1728" fill="#ffebbe" font-size="27" letter-spacing="4">ЛЮДИ  /  МЕСТА  /  ВКУСЫ</text>
+ <text x="1216" y="1728" fill="#ffebbe" text-anchor="end" font-size="27" letter-spacing="4">СИБИРСКАЯ СЕРИЯ</text>
+</g>
+</svg>

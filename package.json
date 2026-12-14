@@ -1,0 +1,21 @@
+{
+  "name": "krasniy-prospekt-nsk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "После дождя · Интерактивная прогулка по площади Калинина в Новосибирске",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "start": "node tools/start.cjs",
+    "serve": "node tools/serve.cjs",
+    "test": "node tools/check.cjs",
+    "offline": "node tools/build.cjs --offline"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meshchaninov/krasniy-prospekt-nsk.git"
+  }
+}

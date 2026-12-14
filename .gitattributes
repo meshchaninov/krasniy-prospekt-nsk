@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.hdr binary
+*.bin binary
+*.min.js linguist-vendored
+src/kalinin/dist/LICENSE text eol=lf
+assets/*.json linguist-generated
+src/rev/emit47.json linguist-generated

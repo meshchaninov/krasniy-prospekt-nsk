@@ -1,0 +1,17 @@
+// Second steel image, rendered as surface finish across separate cladding sheets.
+sub("const files=[","const files=['engraving.webp',")
+sub("const steelInk=textureCanvas(","const imprint=ink=>textureCanvas(")
+sub(" const ink=tex.etch.image","")
+sub("let y=1930-j*282+(sign===1?124:0)","let y=1930-j*255+(sign===1?124:0)+(ink===tex.etch.image?0:-82)")
+sub("let lum=a.data[i]/255,code=32+lum*189","let lum=a.data[i]/255,code=43+Math.min(1,Math.max(0,(lum-.063)*1.14))*187")
+sub("const opalInk=", "const steelMasks=[imprint(tex.etch.image),imprint(tex.engraving.image)]\nconst opalInk=")
+sub("g.translate(x,y);g.scale(z,z)\n function path(","g.translate(x,y);g.scale(z,z*.495)\n function path(")
+swap(' crest(192,265','progress(78,',read('fascia.js'))
+swap(' g.translate(307,270)','for(const led of [memorial',read('emblem.js'))
+swap(' float dotMask=',' `)\n}\nfunction changeScreen',read('matrix.glsl.js'))
+sub("map:civic,emissiveMap:civic","emissiveMap:civic")
+sub("0x3d4146,.52,.145","0x343735,.465,.107")
+sub("display.emissiveMap=display.map=","display.emissiveMap=")
+sub("function changeScreen(t)", "display.customProgramCacheKey=()=>'municipalMatrix';\nfunction changeScreen(t)")
+sub("drum(4.91,5.19,8.478,.042,granite)",read('drum.js'))
+

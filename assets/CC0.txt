@@ -1,0 +1,13 @@
+CC0 1.0 https://polyhaven.com/license
+1024 x 1024 JPG, diff = sRGB, nor = OpenGL tangent normal, arm = linear AO / roughness / metallic
+
+road | 3.00 m | Asphalt 02 | Rob Tuytel | https://polyhaven.com/a/asphalt_02
+fine | 2.10 m | Clean Asphalt | Dimitrios Savva | https://polyhaven.com/a/clean_asphalt
+tiles | 1.80 m | Concrete Pavement 02 | Charlotte Baglioni | https://polyhaven.com/a/concrete_pavement_02
+paving | 1.80 m | Square Concrete Pavers | Amal Kumar | https://polyhaven.com/a/square_concrete_pavers
+stone | 2.20 m | Square Pavers | Dario Barresi | https://polyhaven.com/a/square_pavers
+concrete | 2.16 m | Concrete Wall 007 | Dario Barresi, Rico Cilliers, Charlotte Baglioni | https://polyhaven.com/a/concrete_wall_007
+grass | 2.00 m | Leafy Grass | Charlotte Baglioni | https://polyhaven.com/a/leafy_grass
+sky | Table Mountain 2 (Pure Sky) | Greg Zaal, Jarod Guest | https://polyhaven.com/a/table_mountain_2_puresky
+
+day | Kloofendal 38d Partly Cloudy (Pure Sky) | Greg Zaal, Jarod Guest | https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky

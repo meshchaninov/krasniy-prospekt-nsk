@@ -1,0 +1,7 @@
+sub("const noise=noiseTex()",read("distance.js")+"\nconst noise=noiseTex()")
+sub(".132,730",".132,850")
+sub("new T.PlaneGeometry(1140,1140)","new T.PlaneGeometry(1720,1720)")
+sub("arr[i]=v*1140","arr[i]=v*1720")
+sub("0xabb7c7,.00234","0xabb7c7,.00294")
+sub("float h=max(0.,v.y);","float h=max(0.,v.y);")
+sub(".3*exp(-h*16.)",".68*exp(-h*26.)")

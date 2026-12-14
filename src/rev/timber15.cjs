@@ -1,0 +1,25 @@
+{
+ swap(' const boards=textureCanvas(512,1536',' // The south wall carries a small enamel plaque.',read('slats15.js'))
+ swap(' bar(p(5.493,1.035,3.856)',' // Stone landing and the two shallow treads.',read('letters15.js'))
+ sub(' // Three open staved waste baskets', ' const liner15=standard(0xffffff,.213,.248,{vertexColors:true,side:T.DoubleSide}),rim15=new RoundedBoxGeometry(.558,.045,.088,1,.006)\n // Three open staved waste baskets')
+ sub('let rim=green?0x228148:0x302c2a,staff=green?0xe4ab6e:0x83503c','let rim=green?0x188e47:0x35312f,staff=green?0xf0bd7f:0xad755b')
+ sub('b(u,.427,s,.49,.553,.485,rim,metal,1)',`b(u,.301,s,.49,.281,.485,rim,metal,1)
+  for(let k of [-1,1]){
+    b(u,.567,s+k*.22,.49,.271,.045,rim,metal,1)
+    b(u+k*.227,.567,s,.036,.271,.395,rim,metal,1)
+  }`)
+ swap('   b(u,.732,s+k*.226,.558,.045,.088,rim,metal,1)','  if(green)decal(u,.479,s+.271,.155,.169,badge)',`   const lip=p(u,s+k*.226,.732),rail=p(u+k*.236,s,.732)
+   instance(rim15,metal,lip.x,lip.y,lip.z,1,1,1,rim,e.a,1)
+   instance(rim15,metal,rail.x,rail.y,rail.z,.664,1,.97,rim,e.a+PI*.5,1)
+  }
+  b(u,.448,s,.418,.024,.395,0x121114,mat,1)`)
+ swap('   const cut=k=>{let t=clamp(k/9,0,1);return[u-.231', '  block(u,s,.542,.534)',read('liner15.js'))
+ sub('b(jamb*.5,head*.5,.466,jamb,head,.951,0x604234,mat)','b(jamb*.5,head*.5,.466,jamb,head,.951,0x271e1c,mat)')
+ sub('1.244,1.092,0x5b4232,mat)','1.244,1.092,0x211b17,mat)')
+ sub('front,0x553a2c)','front,0x241d17)')
+ sub('jamb,.049,1.11,0xefba7e,mat)','jamb,.049,1.11,0xb98655,mat)')
+ sub('.968,0xd7a167,mat)', '.968,0xb27b57,mat)')
+ sub('.984,0xc28c5d,mat)', '.984,0x915e3c,patinated)')
+ sub('.609,.181,0xc79363,mat)', '.609,.181,0xa26b45,mat)')
+ sub('.079,j===3||j===8?0xada89b:0xffecd0,j===3||j===8?mat:light)', '.079,j===3||j===8?0x91877b:0xe9d8bd,mat)')
+}
