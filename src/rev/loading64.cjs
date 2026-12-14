@@ -1,7 +1,7 @@
 {
  // Select an actual spawn point while WebGL and the city are loading.
  const labels=[...s.match(/^const views=([^\n]+)/m)[1].matchAll(/\['([^']+)',/g)].map(m=>m[1])
- if(labels.length!==5)throw Error('Missing starting point')
+ if(labels.length!==6)throw Error('Missing starting point')
  fs.copyFileSync('../../docs/avenue.jpg','dist/avenue.jpg')
  html=html.replace(/<div id="load">.*?<\/div><\/div>/,`<div id="load">
  <img alt="" id="back64" src="avenue.jpg" fetchpriority="high">
@@ -23,6 +23,7 @@
  #status{max-width:90vw;letter-spacing:0;font:14px/1.45 "Segoe UI",sans-serif;color:#f2e9dc}
  @media(max-height:400px){#load p,#load label{display:none}}
  </style>`)
+ html=html.replace('<script type="module" src="main.js">',`<script>if(location.hash==='#tram')document.getElementById('spawn64').value='5'</script><script type="module" src="main.js">`)
  sub('reset(0)\n\nlet audio',`reset(Number($('spawn64').value))
  $('spawn64').onchange=()=>reset(Number($('spawn64').value))
  let audio`)

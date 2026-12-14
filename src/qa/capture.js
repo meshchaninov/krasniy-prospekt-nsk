@@ -4,6 +4,9 @@ if(qp.has('field41'))for(let [k,v] of checks41)qp.set(k,v)
 const basePos=[[49.8,81.45,.686,.046],[-46,-71,-1.125,.153],[-41,16,-1.21,.264],[-4.2,100,-.065,.092],[95,-42,1.568,.06]]
 const qviews=[...basePos,[.7,9,0,.32],[49,81,-2.24,.09],[92,-30,-1.55,.03],[-34,75,1.8,.28],[67,-5,-1,-1.16,1.15],[52,78,1,-1.17,1.15],[65,56,-2.2,.38],[33,-82,-.48,.34],[31,58,1.39,.055],[-36,38,-1.76,.06],[25,168,3.03,0],[-6,-158,.135,.07],[-111,46,-2.05,.052],[124,85,1.17,.17],[-139,-92,-2.93,.06],[172,-111,-2.04,.03],[-176,113,1.09,.015],[50,61,.27,-.04],[19,-17,-.51,.36],[9,1,1.256,1.03],[80,18,-1.55,.04],[0,115,3,.15],[43,-74,-.21,.214],[-44,-73,1.05,.29],[34,111,-1.28,.1],...views.map(v=>v.slice(1)),...basePos.map(([x,z,a])=>[x,z,a+Math.PI,.05]),...basePos.map(([x,z,a])=>[x,z,a,-1.3])]
 const send=async(n,data)=>{const r=await fetch('/save/'+pass+'/'+n,{method:'POST',body:data});if(!r.ok)throw Error('write failed')}
+// Preserve the numbered viewpoints from the original five-spawn tour.
+const stop65=qviews.splice(35,1)[0]
+if(qp.has('tram'))qp.set('pos',JSON.stringify([stop65,[12,51,.728,.034,1.62,53],[3,51,0,.065,1.65,70],[15,37,1.945,.058,1.74,47],[48.05,84.97,.041,.066]]))
 if(qp.has("fullList")&&typeof viewTrim10!=="undefined")viewTrim10.keep=true
 if(qp.has('noSpin')&&typeof strideHistory14!=='undefined')strideHistory14.roll=false
 if(qp.has('noHull')&&typeof strideHistory14!=='undefined')strideHistory14.traffic=false
@@ -1115,6 +1118,7 @@ if(qp.has('profile35')){
  info.atlas35=globalThis.plaque35
 }
 info.programCount=renderer.info.programs.length
+if(qp.has('tram'))info.tram={...tram65.v,origin:tramModel65.body.position.toArray(),pantograph:tramModel65.frame.scale.y,wire:pickups65.length}
 info.failures=renderer.info.programs.filter(p=>!glCheck.getProgramParameter(p.program,glCheck.LINK_STATUS)).map(p=>({name:p.name,error:glCheck.getProgramInfoLog(p.program)}))
 if(typeof storage22==='function')info.storage22=storage22()
 if(typeof textureBudget22!=='undefined')info.tier22=textureBudget22.status()
