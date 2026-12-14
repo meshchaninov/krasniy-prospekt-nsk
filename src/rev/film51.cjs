@@ -1,5 +1,5 @@
 {
- sub('const opts={','const opts={aperture51:0,distance51:0,profile51:1,amount51:100,diffusion51:46,temperature51:0,original51:false,')
+ sub('const opts={','const opts={aperture51:0,distance51:0,profile51:5,amount51:100,diffusion51:54,temperature51:0,original51:false,')
  sub('function draw(dt){',read('glare51.js')+'\nfunction draw(dt){')
  sub('camera19.resolve(dt);renderer.setRenderTarget(null)','camera19.resolve(dt);scatter51();renderer.setRenderTarget(null)')
  sub('uniform float level19;', 'uniform float level19;\n'+read('color51.glsl'))
@@ -15,12 +15,7 @@
  sub('c+=grain*(rand(gl_FragCoord.xy+fract(time*2.3)*100.)-.5)*.066;',`if(profile51==4.)c=mix(c,vec3(dot(c,vec3(.26,.66,.08))),amount51);
  float baseGrain51=(rand(gl_FragCoord.xy+fract(time*2.3)*100.)-.5)*.066;
  c+=grain*mix(baseGrain51,grain51(gl_FragCoord.xy,lum),amount51);`)
- sub('if(name===\'sound\')syncSound()',`if(name==='sound')syncSound()
- if(name==='cinema')sync51()`)
- sub("['cinema','Оптика и зерно']", "['cinema','Оптика, фильтры и зерно']")
- html=html.replace('<div id="options">',read('film51.html')+'<div id="options">').replace('</style>',read('film51.css')+'</style>')
  eval(read('focus51.cjs'))
- sub('function level(x,z){',read('panel51.js')+'\nfunction level(x,z){')
  // Keep camera adaptation in step with the final environment after scrubbing time.
  sub('if(radianceReady&&baked46===minute40)return','if(radianceReady&&baked46===minute40)return\n temporal.reset32();camera19.reset32();streetMirror.reset32()')
 }

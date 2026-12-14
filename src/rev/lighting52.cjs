@@ -28,15 +28,4 @@
    return sum/total;
  }`)
  sub('if(aperture51>0.)c=defocus51(c,uv,z);','if(weight52>.5&&z<128.)c+=indirect52(uv,z);\n if(aperture51>0.)c=defocus51(c,uv,z);')
- sub("['gi','Непрямое освещение']", "['gi','Глобальное освещение'],['bounce52','Переотражение света'],['rays52','Трассировка отражений в кадре']")
- sub("if(name==='cinema')sync51()", "if(name==='cinema')sync51()\n if(['gi','quality','reflection','bounce52','rays52'].includes(name))sync52()")
- sub('const filters51=',`function sync52(){
- const off=!hdr||opts.quality===0
- $('o-bounce52').disabled=off||!opts.gi
- $('o-rays52').disabled=off||!opts.reflection
- $('o-bounce52').parentElement.hidden=$('o-rays52').parentElement.hidden=off
- }
- for(const key of ['rays52','bounce52','gi'])$('options').prepend($('o-'+key).parentElement)
- sync52()
- const filters51=`)
 }

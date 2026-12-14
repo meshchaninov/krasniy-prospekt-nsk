@@ -26,6 +26,13 @@ assert(refs.length > 45)
 for (const [, name] of refs) assert(files.has(name), 'Missing ' + name)
 assert.deepEqual(JSON.parse(read('map.json')).origin, [55.05942, 82.912506])
 assert.match(read('index.html'), /type="module" src="main.js"/)
+const settings = read('index.html').match(/<aside id="panel"[^>]*>([\s\S]*?)<\/aside>/)[1]
+for (const id of ['panel40', 'o-quality', 'o-hdr', 'info']) {
+  assert.equal(settings.split('id="' + id + '"').length, 2, 'Missing or duplicate control ' + id)
+}
+assert.doesNotMatch(settings, /id="(?:film51|looks51|tune51)"/)
+assert.doesNotMatch(scene, /\$\('o-(?!quality'|hdr')/)
+assert.match(scene, /profile51:5,amount51:100/)
 assert.match(scene, /requestAnimationFrame\(loop\)\s*$/)
 const fleet = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/vehicles/transport.json')))
 for (const lod of [0, 1, 2]) assert(fleet.sections.some(row => row[1] === lod))

@@ -296,7 +296,7 @@ if(qp.has('held28')){
  menu('panel')
  await advance('panel',4)
  await advance('panelIdle',6)
- $('o-flash').click()
+ opts.flash=!opts.flash
  await advance('settings',1)
  await result('save')
  state='walk';keys.KeyW=true;await advance('walk',2);keys.KeyW=false

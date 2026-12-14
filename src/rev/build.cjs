@@ -186,6 +186,7 @@ sub('renderer.render(scene,mirror);roadImage.value', 'viewTrim10(mirror);roadIma
 eval(read('performance64.cjs'))
 eval(read('tram65.cjs'))
 eval(read('loading64.cjs'))
+eval(read('settings66.cjs'))
 fs.writeFileSync('dist/main.js',s);fs.writeFileSync('dist/index.html',html)
 require('child_process').execFileSync(process.execPath,['--check','dist/main.js'],{stdio:'inherit'})
 console.log('Build',s.length)

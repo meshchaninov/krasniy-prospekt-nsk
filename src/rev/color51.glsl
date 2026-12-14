@@ -14,7 +14,7 @@ float rand(vec2 uv);
    vec3 longLight=tent51(wide51,uv);
    vec3 flux=.45*nearLight+.34*midLight+.21*longLight;
    // A small red return at the edge of overexposed areas of negative film.
-   if(profile51==2.)flux+=vec3(.67,.11,.025)*max(vec3(0.),nearLight-.68*v);
+   if(profile51==2.||profile51==5.)flux+=vec3(.67,.11,.025)*max(vec3(0.),nearLight-.68*v);
    float k=profile51==3.?.36:profile51==2.?.31:.228;
    return v+diffusion51*k*(flux-.35*min(v,flux));
  }
@@ -28,7 +28,20 @@ float rand(vec2 uv);
    float t=y/(.28+y);
    float shade=1.-smoothstep(.10,.66,t),sun=smoothstep(.48,.92,t);
    float c=1.;
-   if(profile51==1.){
+   if(profile51==5.){
+    // Dusty amber sun, cooler shadow detail and olive foliage. Use a
+    // luminance mask so deep reds and blue hour keep their own colour.
+    float green=smoothstep(.01,.32,(p.g-max(p.r,p.b))/max(.035,y));
+    float chroma=(max(max(p.r,p.g),p.b)-min(min(p.r,p.g),p.b))/max(.05,y);
+    float neutral=1.-smoothstep(.25,1.25,chroma);
+    vec3 split=mix(vec3(.835,1.02,1.125),vec3(1.144,1.021,.831),smoothstep(.10,.66,t));
+    p*=mix(vec3(1.),split,.44+.56*neutral);
+    p+=vec3(.17,-.031,-.055)*green*y;
+    // Deeper low midtones with a soft toe and a long highlight rolloff.
+    p*=.924+.14*smoothstep(.08,.48,t)-.23*sun;
+    p+=vec3(.0015,.00205,.00235)*shade;
+    c=1.052-.16*shade-.115*sun-.16*green;
+   }else if(profile51==1.){
     // More separation between middle greys, less clipping in pale clouds.
     p*=mix(vec3(.983,1.01,1.05),vec3(1.034,1.006,.975),t);
     c=1.047-.096*sun;

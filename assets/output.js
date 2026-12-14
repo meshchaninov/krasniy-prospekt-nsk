@@ -1,7 +1,7 @@
 // Optional extended-range presentation. The scene remains linear FP16 in WebGL.
 // RGB is transferred through a logarithmic 8-bit bridge to a floating-point
 // WebGPU canvas. Ordinary screenshots are always rendered in SDR.
-export async function outputDevice(canvas,options,uniform){
+export async function outputDevice(canvas,control,uniform,redraw){
  if(!navigator.gpu||!matchMedia('(dynamic-range: high)').matches)return null
  try{
  const a=await navigator.gpu.requestAdapter()
@@ -9,7 +9,7 @@ export async function outputDevice(canvas,options,uniform){
  const d=await a.requestDevice(),surface=document.createElement('canvas')
  surface.style.pointerEvents='none';surface.hidden=true;canvas.after(surface)
  const c=surface.getContext('webgpu')
- if(!c||!c.getConfiguration){surface.remove();return null}
+ if(!c||!c.getConfiguration){surface.remove();d.destroy();return null}
  c.configure({device:d,format:'rgba16float',toneMapping:{mode:'extended'},alphaMode:'opaque',colorSpace:'srgb'})
  if(c.getConfiguration().toneMapping?.mode!=='extended'){surface.remove();d.destroy();return null}
  const mod=d.createShaderModule({code:`
@@ -25,12 +25,14 @@ export async function outputDevice(canvas,options,uniform){
  return vec4f(srgb,1.);}`})
  const pipeline=await d.createRenderPipelineAsync({layout:'auto',vertex:{module:mod,entryPoint:'vertex'},fragment:{module:mod,entryPoint:'frag',targets:[{format:'rgba16float'}]}})
  let source,binding
- const row=document.createElement('label'),control=document.createElement('input')
- control.type='checkbox';row.textContent='Расширенный диапазон HDR';row.append(control)
- options.append(row)
- function disable(){control.checked=false;uniform.value=0;surface.hidden=true}
- control.onchange=()=>{uniform.value=Number(control.checked);surface.hidden=!control.checked}
- d.lost.then(()=>{disable();row.remove()})
+ const status=document.getElementById('hdr-status')
+ control.disabled=false;status.hidden=true
+ control.onchange=()=>{uniform.value=Number(control.checked);surface.hidden=!control.checked;redraw()}
+ function disable(){
+   control.checked=false;control.disabled=true;status.hidden=false
+   uniform.value=0;surface.hidden=true;redraw()
+ }
+ d.lost.then(disable)
  return ()=>{
  if(!control.checked)return
  try{
