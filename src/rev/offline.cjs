@@ -5,6 +5,8 @@ const assets=fs.readdirSync(dir).filter(f=>!f.endsWith('html')&&!f.endsWith('.js
 const sources=['three.core.min.js','three.module.min.js','RGBELoader.js','RoundedBoxGeometry.js','output.js','main.js']
 const entries=[...assets,...sources].map(name=>[name,fs.readFileSync(dir+name).toString('base64')])
 let doc=fs.readFileSync(dir+'index.html','utf8').replace(/<script type=importmap>.*?<\/script>/,'')
+doc=doc.replace(/<link data-start64[^>]+>/g,'')
+doc=doc.replace('src="avenue.jpg"','src="data:image/jpeg;base64,'+fs.readFileSync(dir+'avenue.jpg').toString('base64')+'"')
 const js=String.raw`
 (async()=>{
 let ownScript=document.currentScript
@@ -13,6 +15,7 @@ for(const pair of embedded){
  const [file,payload]=pair
  const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(payload):(()=>{const bin=atob(payload),b=new Uint8Array(bin.length);for(let i=0;i<b.length;i++)b[i]=bin.charCodeAt(i);return b})()
  let mime=({js:'text/javascript',txt:'text/plain;charset=utf-8',json:'application/json;charset=utf-8',jpg:'image/jpeg',webp:'image/webp',LICENSE:'text/plain;charset=utf-8'})[file.split('.').pop()]||'application/octet-stream'
+ if(file.endsWith('.svg'))mime='image/svg+xml'
  let data=bytes
  if(file.endsWith('.js')){
  let src=decoder.decode(bytes)
@@ -23,6 +26,8 @@ for(const pair of embedded){
  if(file!=='three.core.min.js'&&file!=='three.module.min.js')src=src.replace(/from\s*['"]three['"]/g,()=> "from '"+urls.get('three.module.min.js')+"'")
  if(file==='main.js'){
  src=src.replaceAll("fetch('","fetch(localFile('").replace(/fetch\(localFile\('([^']+)'\)/g,(_,f)=>"fetch(localFile('"+f+"'))").replace('loadAsync(f)','loadAsync(localFile(f))')
+ src=src.replace("loadAsync('Razliv-12.svg')","loadAsync(localFile('Razliv-12.svg'))")
+   .replace('loader.loadAsync(f)','loader.loadAsync(localFile(f))')
  src='const localFile=n=>window.__rainAsset(n);\n'+src
  }
  data=src
@@ -45,7 +50,7 @@ try{
 }
 })().catch(e=>{console.error(e);document.getElementById('status').textContent='Ошибка при запуске. '+e.message})
 `
-doc=doc.replace('<script type="module" src="main.js"></script>',()=>'<script>const embedded='+JSON.stringify(entries)+';\n'+js+'</script>')
+doc=doc.replace('<script type="module" src="main.js"></script>',()=>'<script>const embedded='+JSON.stringify(entries.filter(([n])=>n!=='avenue.jpg'))+';\n'+js+'</script>')
 fs.mkdirSync(path.dirname(out),{recursive:true})
 fs.writeFileSync(out,doc)
 console.log(out,fs.statSync(out).size,'bytes')

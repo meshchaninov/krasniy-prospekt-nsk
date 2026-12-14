@@ -5,9 +5,9 @@
  const marks=[...lines].map((bit,i)=>bit==='1'?'M'+i*2+' 0h2v82h-2z':'').join('')
  const issue=read('cover56.svg').replace('BARS56',marks).replace('LABEL56',fs.readFileSync('label56.png').toString('base64'))
  fs.writeFileSync('Razliv-12.svg',issue)
- const image='data:image/svg+xml;base64,'+Buffer.from(issue).toString('base64')
+ fs.writeFileSync('dist/Razliv-12.svg',issue)
  sub('function kiosk(x,z,a){',`
- const issue56=await new T.TextureLoader().loadAsync('${image}')
+ const issue56=await cover64
  issue56.colorSpace=T.SRGBColorSpace;issue56.anisotropy=8
  const print56=standard(0xfffaf2,.456,.012,{map:issue56,emissive:0xffeedb,emissiveMap:issue56,emissiveIntensity:.22})
  function kiosk(x,z,a){`)

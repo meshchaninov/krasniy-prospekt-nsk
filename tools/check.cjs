@@ -6,6 +6,9 @@ const assert = require('node:assert/strict')
 const dir = path.resolve(__dirname, '../src/rev/dist')
 const read = name => fs.readFileSync(path.join(dir, name), 'utf8')
 const scene = read('main.js')
+assert.match(scene, /loadAsync\('Razliv-12.svg'\)/)
+assert.match(read('Razliv-12.svg'), /<svg/)
+assert(scene.length < 2500000, 'Keep large resources outside the main module')
 const files = new Set(fs.readdirSync(dir))
 
 for (const name of files) {

@@ -9,8 +9,10 @@ if(qp.has('noSpin')&&typeof strideHistory14!=='undefined')strideHistory14.roll=f
 if(qp.has('noHull')&&typeof strideHistory14!=='undefined')strideHistory14.traffic=false
 if(qp.has('oldMotion')&&typeof strideHistory14!=='undefined')strideHistory14.enabled=false
 opts.quality=Number(qp.get('q')||1)
+if(qp.has('fixed'))opts.autoScale=false
+if(qp.has('walking'))testingViewport64=[W,H]
 if(qp.has('single'))opts.temporal=false; if(qp.has('clean'))Object.assign(opts,{grain:0,lens:0,sharp:0,motion:0,air:false,blur:false,cinema:false})
-window.onresize=null;opts.res=100;size();w=W;h=H;renderer.setSize(w,h,false);frame.setSize(w,h);U.texel.value.set(1/w,1/h);let m=[.32,.59,1.][opts.quality];reflect.setSize(Math.ceil(w*m),Math.ceil(h*m))
+window.onresize=null;opts.res=100;size();w=W;h=H;renderer.setSize(w,h,false);frame.setSize(w,h);U.texel.value.set(1/w,1/h);let m=roadScale64();reflect.setSize(Math.ceil(w*m),Math.ceil(h*m))
 cam.aspect=W/H;cam.fov=63;cam.updateProjectionMatrix()
 state='photo';now=Number(qp.get("time")||0);drive(0)
 const elapsed=Number(qp.get('advance')||0); if(elapsed>0)for(let n=0;n<Math.round(elapsed*60);n++){now+=1/60;drive(1/60)}; const veh=vehicles.map(v=>[v.type,+v.body.position.x.toFixed(2),+v.body.position.z.toFixed(2),+v.body.rotation.y.toFixed(3),!!v.path,!!v.bus])
@@ -59,7 +61,7 @@ const meter=(()=>{
   begin(id,k){
     poll()
     if(k===40)base=performance.now()
-    measuring=k>=40&&k%20===0
+    measuring=k>=40&&(k-40)%19===0
     if(measuring&&ext){q=gl.createQuery();gl.beginQuery(ext.TIME_ELAPSED_EXT,q)}
   },
   end(id,k){
@@ -815,7 +817,11 @@ if(typeof daylight32!=='undefined'){
    }).filter(a=>a[2]>0&&a[2]<W&&a[3]>0&&a[3]<H&&a[4]<28).sort((a,b)=>a[4]-b[4])
    ;(info.cast23??={})[id]=cast
  }
- if(!info.first)info.first=performance.now()
+ if(!info.first){
+   info.first=performance.now()
+   info.startup=performance.getEntriesByType('mark').map(m=>[m.name,Math.round(m.startTime)])
+   info.bytes=performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)
+ }
   if(qp.has('resize31')){
     const records=info.resize31=[]
     for(const [q,res,glass] of [[2,100,true],[2,71,true],[1,100,true],[2,100,true],[0,100,true],[2,100,true],[2,100,false],[2,100,true]]){
@@ -897,11 +903,12 @@ if(qp.has('motion21'))(info.fingers21??=[]).push([k,now,strideHistory14.active.v
    const index=ready?40+ms.length:k
    if(ready)ms.push(dt);else warm.push(dt)
    const before=performance.now()
+   if(qp.has('walking')){state='walk';tuneFrame(dt*.001)}
    now+=min(.1,dt*.001);cam.rotation.y=yaw+.36*sin(now*.55);drive(min(.12,dt*.001));renderer.info.reset();meter.begin(id,index);draw(dt*.001);meter.end(id,index)
    if(ready)submission.push(performance.now()-before)
    if(ms.length===180||ms.length>=12&&stamp-start>=budget)break
  }
- info.metrics.push({id,ms,warm,submission,heap:performance.memory?.usedJSHeapSize,resources:{...renderer.info.memory},calls:renderer.info.render.calls,triangles:renderer.info.render.triangles})
+ info.metrics.push({id,ms,warm,submission,internal:[w,h],heap:performance.memory?.usedJSHeapSize,resources:{...renderer.info.memory},calls:renderer.info.render.calls,triangles:renderer.info.render.triangles})
  }else if(qp.has('perf')){
  const frames=Number(qp.get('perf'));let last=0,ms=[]
  for(let k=0;k<frames+40;k++){

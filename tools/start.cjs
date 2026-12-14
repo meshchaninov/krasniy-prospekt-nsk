@@ -1,3 +1,2 @@
 'use strict'
-require('./build.cjs')
-require('./serve.cjs')
+require('./build.cjs').then(() => require('./serve.cjs'))
